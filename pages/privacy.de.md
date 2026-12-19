@@ -7,7 +7,7 @@ weight = 50
 
 ## Datenschutzerklärung
 
-Wir verarbeiten Ihre Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG 2003). In dieser
+Wir verarbeiten Ihre Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, DSG, TKG 2021). In dieser
 Datenschutzerklärung informieren wir Sie über die wichtigsten Aspekte der Datenverarbeitung auf unserer Website.
 
 Panoptikum speichert so viele Daten über Sie wie nötig und so wenige wie möglich.
@@ -52,15 +52,19 @@ Wenn Sie beim Anmelden „30 Tage angemeldet bleiben“ ankreuzen, wird ein weit
 heißt `_pan_remember_me`, ist wie das Sitzungs-Cookie signiert, enthält nur Ihre `user_id` und läuft
 nach 30 Tagen ab. Damit bleiben Sie angemeldet, auch wenn Sie Ihren Browser schließen. Sie können es
 jederzeit entfernen, indem Sie sich abmelden oder das Cookie in Ihrem Browser löschen. Wenn Sie das
-Kästchen nicht ankreuzen, wird dieses Cookie nicht gesetzt.
+Kästchen nicht ankreuzen, wird dieses Cookie nicht gesetzt. Dieses Cookie wird ausschließlich auf
+Ihren ausdrücklichen Wunsch gesetzt (§ 165 Abs. 3 TKG 2021).
 
 Wenn Sie die Sprache von Panoptikum umschalten, wird ein Cookie namens `locale` gesetzt. Es enthält
 nur die gewählte Sprache (`en` oder `de`) und läuft nach einem Jahr ab. Sind Sie angemeldet, wird die
-gewählte Sprache zusätzlich in Ihrem Konto gespeichert.
+gewählte Sprache zusätzlich in Ihrem Konto gespeichert. Dieses Cookie wird ausschließlich auf Ihren
+ausdrücklichen Wunsch gesetzt (§ 165 Abs. 3 TKG 2021).
 
-Ein weiteres Cookie setzt der Podlove Web Player auf der Seite einer Episode, um sich die
-Abspielposition zu merken, falls Sie das Hören unterbrechen, die Seite verlassen und später
-zurückkommen. Dieses Cookie wird vom Server nicht verarbeitet.
+Sobald eine Episodenseite aufgerufen wird, legt der Podlove Web Player die Abspielposition, die
+bereits gehörten Abschnitte und die geöffneten Reiter im lokalen Speicher (localStorage) Ihres
+Browsers ab, einen Eintrag pro Episode. So kann er dort weitermachen, wo Sie aufgehört haben, wenn
+Sie später zurückkommen. Diese Daten verlassen Ihren Browser nicht und werden nicht an den Server
+übertragen. Sie können sie jederzeit über die Browsereinstellungen löschen.
 
 ## Tokens
 

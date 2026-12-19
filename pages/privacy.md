@@ -7,7 +7,7 @@ weight = 50
 
 ## Privacy Policy
 
-We process your data only according to law regulations (DSGVO, TKG2003). In this privacy policy we
+We process your data only according to law regulations (DSGVO, DSG, TKG 2021). In this privacy policy we
 inform you about the most important aspects of data processing within our website.
 
 Panoptikum tries to store as much data as necessary and as little data as possible about you.
@@ -54,15 +54,18 @@ If you tick "Remember me for 30 days" when you log in, an additional cookie is s
 `_pan_remember_me`, is signed like the session cookie, contains only your `user_id` and expires
 after 30 days. It keeps you logged in after you have closed your browser. You can remove it at any
 time by logging out or by deleting the cookie in your browser. If you do not tick the box, this
-cookie is not set.
+cookie is not set. This cookie is set only at your explicit request (§ 165 Abs. 3 TKG 2021).
 
 If you switch the language of Panoptikum, a cookie called `locale` is set. It contains only the
 chosen language (`en` or `de`) and expires after one year. If you are logged in, the chosen
-language is also stored in your account.
+language is also stored in your account. This cookie is set only at your explicit request
+(§ 165 Abs. 3 TKG 2021).
 
-Another cookie is set by the Podlove Webplayer on the episode show page to remember the play
-position in case you stop listening, leave the page and come back later. This cookie is not
-processed by the server.
+As soon as an episode page is opened, the Podlove Web Player stores the play position, the parts
+you have listened to and which of its tabs are open in the local storage (localStorage) of your
+browser, one entry per episode. This way it can continue where you stopped when you come back
+later. This data does not leave your browser and is not transmitted to the server. You can delete
+it at any time in the settings of your browser.
 
 ## Tokens
 
