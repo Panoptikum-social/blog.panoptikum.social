@@ -12,11 +12,12 @@ The API responses adheres to [json:api](http://jsonapi.org) standards.
 Prepend all requests with `https://panoptikum.social/jsonapi`.
 
 All instances in "relationships" can be found with a link and a minimal set of attributes in "included".
-You can basically explore the whole API world of Panoptikum by starting at /podcasts and following
+You can basically explore the whole API world of Panoptikum by starting at /categories and following
 links from there recursively.
 
 path | method | purpose | included
 --- | --- | --- | ---
+`/categories` | GET | tree of categories | children = subcategories
 `/categories/:id` | GET | single category | children, (paginated) podcasts, parent ; podcasts ordered by last episode publishing date descending nulls last
 `/podcasts` | GET | list of podcast, paginated, ordered by insertion date descending | categories, languages, engagements & contributors (= personas)
 `/podcasts/:id` | GET | single podcast | (paginated) episodes + enclosures, subscription_count, engagements, recommendations, categories, contributors (= personas, follower_count, likes_count, languages, feeds ; ETag
