@@ -48,7 +48,9 @@ title = "... for Curators"
 titles = { de = "... für Kurator:innen" }
 
 [[main_menu]]
-page = "api"
+title = "API"
+link = "https://panoptikum.social/docs/api"
+titles = { de = "API" }
 
 [[main_menu]]
 page = "talks"
