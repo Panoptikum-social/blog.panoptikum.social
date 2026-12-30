@@ -5,20 +5,18 @@ menu = "main"
 weight = 30
 +++
 
-The API responses adheres to [json:api](http://jsonapi.org) standards. All endpoints are available
-without throttling.
+The API responses adheres to [json:api](http://jsonapi.org) standards.
 
 ## Get public data
 
 Prepend all requests with `https://panoptikum.social/jsonapi`.
 
 All instances in "relationships" can be found with a link and a minimal set of attributes in "included".
-You can basically explore the whole API world of Panoptikum by starting at /categories and following
+You can basically explore the whole API world of Panoptikum by starting at /podcasts and following
 links from there recursively.
 
 path | method | purpose | included
 --- | --- | --- | ---
-`/categories` | GET | tree of categories | children = subcategories
 `/categories/:id` | GET | single category | children, (paginated) podcasts, parent ; podcasts ordered by last episode publishing date descending nulls last
 `/podcasts` | GET | list of podcast, paginated, ordered by insertion date descending | categories, languages, engagements & contributors (= personas)
 `/podcasts/:id` | GET | single podcast | (paginated) episodes + enclosures, subscription_count, engagements, recommendations, categories, contributors (= personas, follower_count, likes_count, languages, feeds ; ETag
@@ -40,11 +38,11 @@ path | method | purpose | included
 `/episodes` | GET | list of episodes, paginated, ordered by publishing_date descending | podcast, gigs & contributors (= personas)
 `/episodes/:id` | GET | single episode | podcast, chapters, enclosures, recommendations, gigs & contributors (= personas), like_count
 `/chapters/:id` | GET | single chapter | episode, recommendations, like_count
-`/enclosure/:id` | GET | single enclosure | episode
+`/enclosures/:id` | GET | single enclosure | episode
 `/gigs/:id` | GET | single gig | persona, episode
-`/subscription/:id` | GET | single subscription;<br/> only shown, when user shares | user, podcast
-`/follow/:id` | GET | single follow;<br/> only shown, when user shares | category, follower, user, podcast, persona
-`/like/:id` | GET | single like | category, enjoyer, user, podcast, chapter, persona, episode
+`/subscriptions/:id` | GET | single subscription;<br/> only shown, when user shares | user, podcast
+`/follows/:id` | GET | single follow;<br/> only shown, when user shares | category, follower, user, podcast, persona
+`/likes/:id` | GET | single like | category, enjoyer, user, podcast, chapter, persona, episode
 
 The ETag is is response header, containing the MD5 hash of the JSON to be sent. You can make
 a HEAD request, compare the ETag response header to the last one you have stored and know, that there isn't anything
@@ -77,7 +75,7 @@ via the API itself.
 
 path | method | params (* ... required)
 --- |--- | ---
-`/users` | POST | `username`\* (>3), `password`\* (>6), `password_confirmation`\* , `email`\* (>5, unique), `name`* (>3), <br/>`podcaster` (boolean), `share_subscriptions` (boolean), `share_follows` (boolean)
+`/users` | POST | `username`\* (3–30 characters, unique), `password`\* (10–100 characters), `password_confirmation`\* , `email`\* (5–100 characters, unique), `name`* (3–100 characters), `bot_check`\* (the string `"42"`; the number `42` is rejected), <br/>`podcaster` (boolean), `share_subscriptions` (boolean), `share_follows` (boolean)
 
 ## Login
 
@@ -170,7 +168,7 @@ path | method | params (\* ... required) | purpose | included
 `/pan/follows/toggle` | POST | `category_id` or `podcast_id` or `user_id` or `persona_id` | follow or unfollow a category, podcast, user or persona | `deleted`: true / false <br/> `created`: true / false
 `/pan/subscriptions/toggle` | POST | `podcast_id`\* | follow or unfollow a podcast | `deleted`: true / false <br/> `created`: true / false
 `/pan/gigs/toggle` | POST | `episode_id`\* , `persona_id`\* | proclaim a gig (= episode contribution) or retract it;<br/> only possible for owned personas | `deleted`: true / false <br/> `created`: true / false
-`/pan/recommedations/my` | GET | - | list of my recommendations | podcast
+`/pan/recommendations/my` | GET | - | list of my recommendations | podcast
 `/pan/podcasts/:id/trigger_update` | GET | - | triggers immediate metadata update for a single podcast, available every 5 minutes | (paginated) episodes, subscription_count, engagements, recommendations, categories, contributors (= personas, follower_count, likes_count, languages, feeds
 `/pan/podcasts/:id/trigger_episode_update` | GET | - | triggers immediate check for new episodes, available every 5 minutes | (paginated) episodes, subscription_count, engagements, recommendations, categories, contributors (= personas, follower_count, likes_count, languages, feeds
 `/pan/podcasts/i_follow` | GET | - | list of podcasts i follow | categories, engagements, contributors and languages
@@ -190,9 +188,9 @@ path | method | params (\* ... required) | purpose | included
 `/pan/feed_backlogs/:id` | GET | - | single feed in backlog | user
 `/pan/feed_backlogs` | POST | `url`\* | post a feed_url to the feed backlog a.k.a. suggest a podcast | user
 `/pan/users/my` | GET | - | my user profile | personas
-`/pan/update_password` | PATCH or PUT | `password`\* , `password_confirmation`\* | update password; server validates identicality and length > 5 | personas
-`/pan/update_user` | PATCH or PUT | `email`* (>5 unique), `name`* (>3) , `username`* (>3 unique), `podcaster` (boolean), `share_follows` (boolean), `paper_bill` (boolean), `share_subscriptions` (boolean), `billing_address`(preformatted) | updates account data| personas
-`/pan/personas/:id` | PATCH or PUT | `pid`* (unique), `name`* , `uri`* , `email`, `image_url`, `image_title`, `description` (gets used as header), `long_description` (markdown) | update persona | redirect, engagements & podcasts, (paginated) gigs & episodes, delegates
+`/pan/update_password` | PATCH or PUT | `password`\* , `password_confirmation`\* | update password; server validates identicality and length (10–100 characters) | personas
+`/pan/update_user` | PATCH or PUT | `email`* (5–100 characters, unique), `name`* (3–100 characters) , `username`* (3–30 characters, unique), `podcaster` (boolean), `share_follows` (boolean), `share_subscriptions` (boolean) | updates account data| personas
+`/pan/personas/:id` | PATCH or PUT | `pid`* (unique), `name`* , `uri` (unique) , `email`, `image_url`, `image_title`, `description` (gets used as header), `long_description` (markdown), `fediverse_address` | update persona | redirect, engagements & podcasts, (paginated) gigs & episodes, delegates
 `/pan/delegations/:id` | GET | - | single delegation, only returned, if persona and delegate manfestate in user | persona, delegate
 `/pan/delegations/toggle` | POST | `persona_id`* , `delegate_id`* | toggles and returns delegation; persona and delegate need to manifest in user | persona, delegate
 `/pan/personas/:id/redirect` | POST | `target_id`* | redirects persona to persona with id = target_id | redirect, engagements & podcasts, (paginated) gigs & episodes, delegates
